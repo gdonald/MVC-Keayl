@@ -13,7 +13,7 @@ $*OUT.out-buffer = False;
 
 chdir $*PROGRAM.parent;
 
-my $jobs = max(2, ($*KERNEL.cpu-cores // 2) - 2);
+my $jobs = %*ENV<TEST_JOBS> // max(2, ($*KERNEL.cpu-cores // 2) - 2);
 
 my @all-stages = (
   { :name<prove6>, :dir<t>,     :cmd['prove6', "-j$jobs", '-Ispecs/lib', '-Ilib', 't'] },
