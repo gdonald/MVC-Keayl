@@ -3,7 +3,7 @@
 All notable changes to MVC::Keayl are recorded here. The format groups entries
 under Added, Changed, Fixed, and Removed.
 
-## Unreleased
+## v0.9.4 - 2026-12-07
 
 ### Added
 
@@ -16,6 +16,19 @@ under Added, Changed, Fixed, and Removed.
   generated at the sender's domain.
 - `add-provides($root, $module, $path)` adds a module to an application's
   `META6.json` `provides`.
+- `Adapter::Cro` writes a line for each request event to
+  `requests-<pid>.log` when `KEAYL_REQUEST_LOG` names a directory: the request
+  received, its body read, the app's response status, the response emitted,
+  and the `dispatch.keayl`, `render.keayl`, `compile.keayl`, and
+  `sql.active_record` start and end events with their duration, exception, and
+  the first 80 characters of the SQL.
+- `Notifications.instrument` sends a `<event>.start` notification before it
+  runs the block.
+- Template and helper module compiles send a `compile.keayl` event, and layout
+  renders send a `render.keayl` event with kind `layout`.
+- `View.precompile` compiles every template under the view paths. The app
+  calls it at boot when `KEAYL_PRECOMPILE_VIEWS` or the `precompile-views`
+  config setting is set.
 
 ### Changed
 
@@ -31,6 +44,11 @@ under Added, Changed, Fixed, and Removed.
   a new `.behave` sets the include path to `.` and `specs/support`, and
   `load-application` adds the app root to the include path. An app's modules
   load from one repository and one `.precomp` store.
+- The HAML view handler compiles each template to a callable once and reuses
+  it across renders, when the Template::HAML `emit` setting is `direct`.
+- Concurrent requests that miss the view cache compile each template and helper
+  module once.
+- `Adapter::Cro.start` dies when its port cannot be bound.
 
 ### Fixed
 
